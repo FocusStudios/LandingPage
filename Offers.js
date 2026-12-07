@@ -16,9 +16,9 @@ N = 2 * document.querySelectorAll(".slide").length;
 
 for (let i = 0; i < N; i++) {
 
- let clone = document.querySelectorAll(".slide")[i % document.querySelectorAll(".slide").length].cloneNode(true);
+    let clone = document.querySelectorAll(".slide")[i % document.querySelectorAll(".slide").length].cloneNode(true);
 
- carousel.appendChild(clone);
+    carousel.appendChild(clone);
 
 }
 
@@ -30,13 +30,13 @@ let currentIndex = centralSlide;
 
 function updateLayout() {
 
- SlidesPerView = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--x"));
+    SlidesPerView = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--x"));
 
- for(let i = 0; i < document.querySelectorAll(".slide").length; i++) {
+    for (let i = 0; i < document.querySelectorAll(".slide").length; i++) {
 
-   document.querySelectorAll(".slide")[i].style.left=`calc(${i - currentIndex}*(var(--width) + var(--gap)) + 2*var(--gap))`;
-  
- }
+        document.querySelectorAll(".slide")[i].style.left = `calc(${i - currentIndex}*(var(--width) + var(--gap)) + 2*var(--gap))`;
+
+    }
 
 }
 
@@ -47,181 +47,181 @@ window.addEventListener("resize", updateLayout);
 
 function appendSlides() {
 
-  const slides = carousel.querySelectorAll(".slide");
+    const slides = carousel.querySelectorAll(".slide");
 
-  for (let i = 0; i < SlidesPerView; i++) {
+    for (let i = 0; i < SlidesPerView; i++) {
 
-    slides[i].style.transition = "none";
-    carousel.append(slides[i]);
-    
-  }
+        slides[i].style.transition = "none";
+        carousel.append(slides[i]);
 
-  currentIndex -= SlidesPerView;
+    }
+
+    currentIndex -= SlidesPerView;
 
 }
 
 
 function prependSlides() {
 
-  const slides = carousel.querySelectorAll(".slide");
+    const slides = carousel.querySelectorAll(".slide");
 
-  for (let i = 0; i < SlidesPerView; i++) {
-    
-    slides[i].style.transition = "none";
-    carousel.prepend(slides[slides.length - i - 1]);
+    for (let i = 0; i < SlidesPerView; i++) {
 
-  }
+        slides[i].style.transition = "none";
+        carousel.prepend(slides[slides.length - i - 1]);
 
-  currentIndex += SlidesPerView;
+    }
+
+    currentIndex += SlidesPerView;
 
 }
 
 
 function forward() {
 
- currentIndex += SlidesPerView;
+    currentIndex += SlidesPerView;
 
- for(let i = 0; i < document.querySelectorAll(".slide").length; i++) {
-    
-   document.querySelectorAll(".slide")[i].style.left=`calc(${i - currentIndex}*(var(--width) + var(--gap)) + 2*var(--gap))`;
+    for (let i = 0; i < document.querySelectorAll(".slide").length; i++) {
 
- }
+        document.querySelectorAll(".slide")[i].style.left = `calc(${i - currentIndex}*(var(--width) + var(--gap)) + 2*var(--gap))`;
+
+    }
 
 }
 
 
 function backward() {
 
- currentIndex -= SlidesPerView;
+    currentIndex -= SlidesPerView;
 
- for(let i = 0; i < document.querySelectorAll(".slide").length; i++) {
-    
-   document.querySelectorAll(".slide")[i].style.left=`calc(${i - currentIndex}*(var(--width) + var(--gap)) + 2*var(--gap))`;
+    for (let i = 0; i < document.querySelectorAll(".slide").length; i++) {
 
- }
+        document.querySelectorAll(".slide")[i].style.left = `calc(${i - currentIndex}*(var(--width) + var(--gap)) + 2*var(--gap))`;
+
+    }
 
 }
 
 
 function dragStart(e) {
 
- stopAutoplay();
- carousel.style.cursor="grab";
+    stopAutoplay();
+    carousel.style.cursor = "grab";
 
- isDragging = false;
- isVerticalScroll = false;
+    isDragging = false;
+    isVerticalScroll = false;
 
- document.querySelectorAll(".slide").forEach(Slide => Slide.style.transition="0s");
+    document.querySelectorAll(".slide").forEach(Slide => Slide.style.transition = "0s");
 
- if(currentIndex > centralSlide){appendSlides();}
- if(currentIndex < centralSlide){prependSlides();}
+    if (currentIndex > centralSlide) { appendSlides(); }
+    if (currentIndex < centralSlide) { prependSlides(); }
 
- startX = e.type.includes("touch") ? e.touches[0].clientX : e.clientX;
- startY = e.type.includes("touch") ? e.touches[0].clientY : e.clientY;
+    startX = e.type.includes("touch") ? e.touches[0].clientX : e.clientX;
+    startY = e.type.includes("touch") ? e.touches[0].clientY : e.clientY;
 
 }
 
 
 function dragging(e) {
 
- if (isVerticalScroll) return;
- carousel.style.cursor="grabbing";
+    if (isVerticalScroll) return;
+    carousel.style.cursor = "grabbing";
 
- let dx;
- let dy;
+    let dx;
+    let dy;
 
- dx = e.type.includes("touch") ? e.touches[0].clientX - startX : e.clientX - startX;
- dy = e.type.includes("touch") ? e.touches[0].clientY - startY : e.clientY - startY;
- 
-
- // Detect vertical scroll intent
- if (!isDragging && Math.abs(dy) > Math.abs(dx) && carousel.classList.contains("touch")) {
-
-   isVerticalScroll = true;
-   document.body.style.overflowY="auto";
-
-   return;
-
- }else{
-  
-   document.body.style.overflowY="hidden";
-  
- }
+    dx = e.type.includes("touch") ? e.touches[0].clientX - startX : e.clientX - startX;
+    dy = e.type.includes("touch") ? e.touches[0].clientY - startY : e.clientY - startY;
 
 
- isDragging = true;
+    // Detect vertical scroll intent
+    if (!isDragging && Math.abs(dy) > Math.abs(dx) && carousel.classList.contains("touch")) {
 
- P = dx;
+        isVerticalScroll = true;
+        document.body.style.overflowY = "auto";
 
- for(let i = 0; i < document.querySelectorAll(".slide").length; i++) {
+        return;
 
-   document.querySelectorAll(".slide")[i].style.left=`calc(${i - currentIndex}*(var(--width) + var(--gap)) + 2*var(--gap) + ${dx}px)`;
-  
- }
+    } else {
+
+        document.body.style.overflowY = "hidden";
+
+    }
+
+
+    isDragging = true;
+
+    P = dx;
+
+    for (let i = 0; i < document.querySelectorAll(".slide").length; i++) {
+
+        document.querySelectorAll(".slide")[i].style.left = `calc(${i - currentIndex}*(var(--width) + var(--gap)) + 2*var(--gap) + ${dx}px)`;
+
+    }
 
 
 }
 
 function dragEnd() {
 
- carousel.style.cursor="grab";
+    carousel.style.cursor = "grab";
 
- if(!isDragging) return;
- isDragging = false;
+    if (!isDragging) return;
+    isDragging = false;
 
- document.querySelectorAll(".slide").forEach(Slide => Slide.style.transition="0.4s");
+    document.querySelectorAll(".slide").forEach(Slide => Slide.style.transition = "0.4s");
 
- if(P >= -60 && P <= 60){
+    if (P >= -60 && P <= 60) {
 
-   for(let i = 0; i < document.querySelectorAll(".slide").length; i++) {
+        for (let i = 0; i < document.querySelectorAll(".slide").length; i++) {
 
-     document.querySelectorAll(".slide")[i].style.left=`calc(${i - currentIndex}*(var(--width) + var(--gap)) + 2*var(--gap))`;
+            document.querySelectorAll(".slide")[i].style.left = `calc(${i - currentIndex}*(var(--width) + var(--gap)) + 2*var(--gap))`;
 
-   }
+        }
 
-  }else if(P > 60){
+    } else if (P > 60) {
 
-   backward();
+        backward();
 
-  }else if(P < -60) {
+    } else if (P < -60) {
 
-   forward();
+        forward();
 
-  }
+    }
 
- resetAutoplayDelay();
+    resetAutoplayDelay();
 
 }
 
 
 // Touch Events
-carousel.addEventListener('touchstart', (e) => {dragStart(e);});
-carousel.addEventListener('touchmove', (e) => {dragging(e);});
+carousel.addEventListener('touchstart', (e) => { dragStart(e); });
+carousel.addEventListener('touchmove', (e) => { dragging(e); });
 carousel.addEventListener('touchend', dragEnd);
 
 let isMouseDown = false;
 
 // Mouse Events
 carousel.addEventListener('mousedown', (e) => {
-isMouseDown = true;
-dragStart(e);
+    isMouseDown = true;
+    dragStart(e);
 });
 
 carousel.addEventListener('mousemove', (e) => {
-if (!isMouseDown) return;
-dragging(e);
+    if (!isMouseDown) return;
+    dragging(e);
 });
 
 carousel.addEventListener('mouseup', () => {
-if (!isMouseDown) return;
-isMouseDown = false;
-dragEnd();
+    if (!isMouseDown) return;
+    isMouseDown = false;
+    dragEnd();
 });
 
 carousel.addEventListener('mouseleave', () => {
-if (!isMouseDown) return;
-isMouseDown = false;
-dragEnd();
+    if (!isMouseDown) return;
+    isMouseDown = false;
+    dragEnd();
 });
 
 
@@ -232,36 +232,36 @@ let idleTimeout = null;
 
 function startAutoplay() {
 
- if (autoplayTimer) return;
+    if (autoplayTimer) return;
 
- autoplayTimer = setInterval(() => {
+    autoplayTimer = setInterval(() => {
 
-   document.querySelectorAll(".slide").forEach(Slide => Slide.style.transition="0.4s");
+        document.querySelectorAll(".slide").forEach(Slide => Slide.style.transition = "0.4s");
 
-   appendSlides();
-   forward();
+        appendSlides();
+        forward();
 
- }, autoplayInterval);
+    }, autoplayInterval);
 
 }
 
 
 function stopAutoplay() {
 
-  clearInterval(autoplayTimer);
-  autoplayTimer = null;
-  clearTimeout(idleTimeout);
+    clearInterval(autoplayTimer);
+    autoplayTimer = null;
+    clearTimeout(idleTimeout);
 
 }
 
 function resetAutoplayDelay() {
 
-  stopAutoplay();
-  clearTimeout(idleTimeout);
+    stopAutoplay();
+    clearTimeout(idleTimeout);
 
-  idleTimeout = setTimeout(() => {
-    startAutoplay();
-  }, 5000);
+    idleTimeout = setTimeout(() => {
+        startAutoplay();
+    }, 5000);
 
 }
 
