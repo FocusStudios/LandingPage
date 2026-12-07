@@ -21,166 +21,169 @@ const Window = document.querySelector(".window-container");
 const Submits = document.querySelectorAll(".submit");
 
 if ("ontouchstart" in document.documentElement) {
-  
-  document.body.classList.replace("mouse","touch");
 
-}else{
-  
-  document.body.classList.replace("touch","mouse");
+    document.body.classList.replace("mouse", "touch");
 
-}
+} else {
 
-document.querySelector(".Main-Container").addEventListener("scroll",() => {
-
-if(document.querySelector(".Main-Container").scrollTop > Header.offsetHeight){
-
-Routine.classList.add("active");
+    document.body.classList.replace("touch", "mouse");
 
 }
 
-Feature.querySelectorAll("ul li").forEach((element,index) => {
+document.querySelector(".Main-Container").addEventListener("scroll", () => {
 
-if(document.querySelector(".Main-Container").scrollTop  > Header.offsetHeight + Collection.offsetHeight + Routine.offsetHeight + 0.9*Product.offsetHeight + index*Feature.offsetHeight/3){
- 
-  element.style.opacity="1";
+    if (document.querySelector(".Main-Container").scrollTop > Header.offsetHeight) {
 
-}
+        Routine.classList.add("active");
 
-});
+    }
+
+    Feature.querySelectorAll("ul li").forEach((element, index) => {
+
+        if (document.querySelector(".Main-Container").scrollTop > Header.offsetHeight + Collection.offsetHeight + Routine.offsetHeight + 0.9 * Product.offsetHeight + index * Feature.offsetHeight / 3) {
+
+            element.style.opacity = "1";
+
+        }
+
+    });
 
 });
 
 function signUp() {
 
- Window.querySelector("h1").innerHTML="Sign Up";
- Window.querySelector(".username").style.display="flex";
- Window.querySelector(".password a").style.display="none";
- Window.querySelector("button").innerHTML="Sign Up";
- Window.querySelector(".switch p").innerHTML="Already have account?";
- Window.querySelector(".switch span").innerHTML="Login";
- Window.querySelector(".success span").innerHTML="Signed Up";
+    Window.querySelector("h1").innerHTML = "Sign Up";
+    Window.querySelector(".username").style.display = "flex";
+    Window.querySelector(".password a").style.display = "none";
+    Window.querySelector("button").innerHTML = "Sign Up";
+    Window.querySelector(".switch p").innerHTML = "Already have account?";
+    Window.querySelector(".switch span").innerHTML = "Login";
+    Window.querySelector(".success span").innerHTML = "Signed Up";
 
 }
 
 function login() {
 
- Window.querySelector("h1").innerHTML="Login";
- Window.querySelector(".username").style.display="none";
- Window.querySelector(".password a").style.display="flex";
- Window.querySelector("button").innerHTML="Login";
- Window.querySelector(".switch p").innerHTML="Don't have account?";
- Window.querySelector(".switch span").innerHTML="Create One";
- Window.querySelector(".success span").innerHTML="Logged In";
+    Window.querySelector("h1").innerHTML = "Login";
+    Window.querySelector(".username").style.display = "none";
+    Window.querySelector(".password a").style.display = "flex";
+    Window.querySelector("button").innerHTML = "Login";
+    Window.querySelector(".switch p").innerHTML = "Don't have account?";
+    Window.querySelector(".switch span").innerHTML = "Create One";
+    Window.querySelector(".success span").innerHTML = "Logged In";
 
 }
 
 function success() {
 
-Window.querySelector(".window").classList.add("Success");
+    Window.querySelector(".window").classList.add("Success");
 
-setTimeout(() => {
+    setTimeout(() => {
 
- Window.querySelector(".wrapper").style.display="none";
- Window.querySelector(".switch").style.display="none";
- Window.querySelector(".loader").style.display="none";
- Window.querySelector(".success").classList.add("active");
- Window.scrollTop = 0;
+        Window.querySelector(".wrapper").style.display = "none";
+        Window.querySelector(".switch").style.display = "none";
+        Window.querySelector(".loader").style.display = "none";
+        Window.querySelector(".success").classList.add("active");
+        Window.scrollTop = 0;
 
- setTimeout(() => {
+        setTimeout(() => {
 
-   SignUp.style.display="none";
-   Login.style.display="none";
-   if(window.innerWidth <= 1200){menu.querySelector("ul").style.top="80px";}
-   menu.querySelector(".container").style.display="flex";
+            SignUp.style.display = "none";
+            Login.style.display = "none";
+            if (window.innerWidth <= 1200) { menu.querySelector("ul").style.top = "80px"; }
+            menu.querySelector(".container").style.display = "flex";
 
-   menu.classList.remove("active");
-   Window.classList.remove("active");
-   Login.classList.remove("active");
-   SignUp.classList.remove("active");
+            menu.classList.remove("active");
+            Window.classList.remove("active");
+            Login.classList.remove("active");
+            SignUp.classList.remove("active");
 
-   Window.querySelectorAll(".wrapper .input-field").forEach(Input => {
-   Input.querySelector("p").innerHTML="";});
+            Window.querySelectorAll(".wrapper .input-field").forEach(Input => {
+                Input.querySelector("p").innerHTML = "";
+            });
 
-   Container.style.filter="brightness(100%)";
+            Container.style.filter = "brightness(100%)";
 
-   menu.style.filter="brightness(100%)";
-   menu.style.pointerEvents="auto";
-   Ham.style.pointerEvents="auto";
-   document.querySelector(".Main-Container").style.pointerEvents="auto";
+            menu.style.filter = "brightness(100%)";
+            menu.style.pointerEvents = "auto";
+            Ham.style.pointerEvents = "auto";
+            document.querySelector(".Main-Container").style.pointerEvents = "auto";
 
- },1200);
+        }, 1200);
 
-},1500);
+    }, 1500);
 
 }
 
-SignUp.addEventListener("click",() => {
+SignUp.addEventListener("click", () => {
 
-Window.classList.add("active");
-Container.style.filter="brightness(75%)";
+    Window.classList.add("active");
+    Container.style.filter = "brightness(75%)";
 
-if(document.body.classList.contains("mouse")){
-menu.style.filter="brightness(75%)";
-menu.style.pointerEvents="none";
-}
+    if (document.body.classList.contains("mouse")) {
+        menu.style.filter = "brightness(75%)";
+        menu.style.pointerEvents = "none";
+    }
 
-SignUp.classList.add("active");
-document.querySelector(".Main-Container").style.pointerEvents="none";
+    SignUp.classList.add("active");
+    document.querySelector(".Main-Container").style.pointerEvents = "none";
 
-signUp();
-setTimeout(() => {
-menu.classList.remove("active");},300);
+    signUp();
+    setTimeout(() => {
+        menu.classList.remove("active");
+    }, 300);
 
 });
 
-Login.addEventListener("click",() => {
+Login.addEventListener("click", () => {
 
-Window.classList.add("active");
-Container.style.filter="brightness(75%)";
+    Window.classList.add("active");
+    Container.style.filter = "brightness(75%)";
 
-if(document.body.classList.contains("mouse")){
-menu.style.filter="brightness(75%)";
-menu.style.pointerEvents="none";
-}
+    if (document.body.classList.contains("mouse")) {
+        menu.style.filter = "brightness(75%)";
+        menu.style.pointerEvents = "none";
+    }
 
-Login.classList.add("active");
-document.querySelector(".Main-Container").style.pointerEvents="none";
+    Login.classList.add("active");
+    document.querySelector(".Main-Container").style.pointerEvents = "none";
 
-login();
-setTimeout(() => {
-menu.classList.remove("active");},300);
+    login();
+    setTimeout(() => {
+        menu.classList.remove("active");
+    }, 300);
 
 });
 
-Window.querySelector(".switch span").addEventListener("click",() => {
+Window.querySelector(".switch span").addEventListener("click", () => {
 
- if(Login.classList.contains("active")){
+    if (Login.classList.contains("active")) {
 
-  Login.classList.remove("active");
-  SignUp.classList.add("active");
-  signUp();
+        Login.classList.remove("active");
+        SignUp.classList.add("active");
+        signUp();
 
- }else{
+    } else {
 
-  SignUp.classList.remove("active");
-  Login.classList.add("active");
-  login();
+        SignUp.classList.remove("active");
+        Login.classList.add("active");
+        login();
 
- }
+    }
 
- Window.querySelectorAll(".wrapper .input-field").forEach(Input => Input.querySelector("p").innerHTML="");
- Window.querySelectorAll(".wrapper .input-field input").forEach(input => input.value = "");
+    Window.querySelectorAll(".wrapper .input-field").forEach(Input => Input.querySelector("p").innerHTML = "");
+    Window.querySelectorAll(".wrapper .input-field input").forEach(input => input.value = "");
 
 });
 
 
 Window.querySelectorAll(".wrapper .input-field").forEach(Input => {
 
-Input.addEventListener("input",() => {
+    Input.addEventListener("input", () => {
 
-if(Input.querySelector("input").value.trim() != ""){Input.querySelector("p").innerHTML="";}
+        if (Input.querySelector("input").value.trim() != "") { Input.querySelector("p").innerHTML = ""; }
 
-});
+    });
 
 });
 
@@ -215,156 +218,156 @@ Window.querySelector(".wrapper button").addEventListener("click", () => {
 
 Submits.forEach(Submit => {
 
-Submit.addEventListener("click",() => {
+    Submit.addEventListener("click", () => {
 
- success();
+        success();
 
-});
-
-});
-
-
-Ham.addEventListener("click",() => {
-
- menu.classList.add("active");
- Container.style.filter="brightness(75%)";
+    });
 
 });
 
 
-Cross.addEventListener("click",() => {
+Ham.addEventListener("click", () => {
 
- menu.classList.remove("active");
- Container.style.filter="brightness(100%)";
+    menu.classList.add("active");
+    Container.style.filter = "brightness(75%)";
+
+});
+
+
+Cross.addEventListener("click", () => {
+
+    menu.classList.remove("active");
+    Container.style.filter = "brightness(100%)";
 
 });
 
 document.addEventListener("click", (e) => {
 
-  const resetUI = () => {
-    menu.style.filter = "brightness(100%)";
-    menu.style.pointerEvents = "auto";
-    Ham.style.pointerEvents = "auto";
+    const resetUI = () => {
+        menu.style.filter = "brightness(100%)";
+        menu.style.pointerEvents = "auto";
+        Ham.style.pointerEvents = "auto";
 
-    Container.style.filter = "brightness(100%)";
-    document.querySelector(".Main-Container").style.pointerEvents="auto";
-  };
+        Container.style.filter = "brightness(100%)";
+        document.querySelector(".Main-Container").style.pointerEvents = "auto";
+    };
 
-  if (!menu.contains(e.target) && !Ham.contains(e.target) && !Window.classList.contains("active")) {
-    menu.classList.remove("active");
-    resetUI();
-  }
+    if (!menu.contains(e.target) && !Ham.contains(e.target) && !Window.classList.contains("active")) {
+        menu.classList.remove("active");
+        resetUI();
+    }
 
-  if (
-    !Window.querySelector(".window").contains(e.target) &&
-    !SignUp.contains(e.target) &&
-    !Login.contains(e.target) &&
-    !menu.classList.contains("active") &&
-    !Ham.contains(e.target)) {
+    if (
+        !Window.querySelector(".window").contains(e.target) &&
+        !SignUp.contains(e.target) &&
+        !Login.contains(e.target) &&
+        !menu.classList.contains("active") &&
+        !Ham.contains(e.target)) {
 
-    Window.scrollTop = 0;
-    Window.classList.remove("active");
-    Login.classList.remove("active");
-    SignUp.classList.remove("active");
+        Window.scrollTop = 0;
+        Window.classList.remove("active");
+        Login.classList.remove("active");
+        SignUp.classList.remove("active");
 
-    Window.querySelectorAll(".wrapper .input-field p").forEach(p => p.innerHTML = "");
+        Window.querySelectorAll(".wrapper .input-field p").forEach(p => p.innerHTML = "");
 
-    resetUI();
-  }
+        resetUI();
+    }
 
 });
 
 
 const collections = [
 
-  { img: "Images/collection1.png", brand: "IRISYA Collection", off: "50% OFF" },
-  { img: "Images/collection2.png", brand: "RIRI Collection", off: "25% OFF" },
-  { img: "Images/collection3.png", brand: "RADIANCE Collection", off: "25% OFF" },
-  { img: "Images/collection4.png", brand: "LUMIÈRE Collection", off: "25% OFF" },
-  { img: "Images/collection5.png", brand: "SAKURA Collection", off: "50% OFF" },
-  { img: "Images/collection6.png", brand: "Lumèra Collection", off: "25% OFF" }
+    { img: "Images/collection1.png", brand: "IRISYA Collection", off: "50% OFF" },
+    { img: "Images/collection2.png", brand: "RIRI Collection", off: "25% OFF" },
+    { img: "Images/collection3.png", brand: "RADIANCE Collection", off: "25% OFF" },
+    { img: "Images/collection4.png", brand: "LUMIÈRE Collection", off: "25% OFF" },
+    { img: "Images/collection5.png", brand: "SAKURA Collection", off: "50% OFF" },
+    { img: "Images/collection6.png", brand: "Lumèra Collection", off: "25% OFF" }
 
 ];
 
 const list1 = [
 
-  { img: "Images/cream8.jpg", product: "L'Oréal Anti-Aging Cream", price: "$ 35" },
-  { img: "Images/serum5.jpg", product: "Medicube Peptide Serum", price: "$ 20" },
-  { img: "Images/cleanser1.jpg", product: "Cetaphil Skin Cleanser", price: "$ 15" },
-  { img: "Images/serum4.jpg", product: "ELEMIS Pro-Collagen Serum", price: "$ 35" },
-  { img: "Images/cream3.jpg", product: "GARNIER Vitamin C Cream", price: "$ 17" },
-  { img: "Images/cleanser2.jpg", product: "CeraVe Foaming Cleanser", price: "$ 13" },
-  { img: "Images/cream5.jpg", product: "Neutrogena Water Gel Cream", price: "$ 20" },
-  { img: "Images/serum3.jpg", product: "JUMISO Niacinamide Serum", price: "$ 32" } 
+    { img: "Images/cream8.jpg", product: "L'Oréal Anti-Aging Cream", price: "$ 35" },
+    { img: "Images/serum5.jpg", product: "Medicube Peptide Serum", price: "$ 20" },
+    { img: "Images/cleanser1.jpg", product: "Cetaphil Skin Cleanser", price: "$ 15" },
+    { img: "Images/serum4.jpg", product: "ELEMIS Pro-Collagen Serum", price: "$ 35" },
+    { img: "Images/cream3.jpg", product: "GARNIER Vitamin C Cream", price: "$ 17" },
+    { img: "Images/cleanser2.jpg", product: "CeraVe Foaming Cleanser", price: "$ 13" },
+    { img: "Images/cream5.jpg", product: "Neutrogena Water Gel Cream", price: "$ 20" },
+    { img: "Images/serum3.jpg", product: "JUMISO Niacinamide Serum", price: "$ 32" }
 
 ];
 
 const list2 = [
 
-  { img: "Images/serum2.jpg", product: "Iunik Tea Tree Serum", price: "$ 25" },
-  { img: "Images/cleanser8.jpg", product: "NIVEA Wash Gel", price: "$ 14" },
-  { img: "Images/cream2.jpg", product: "Medicube Collagene Cream", price: "$ 34" },
-  { img: "Images/cleanser7.jpg", product: "MoonLook Daily Feminine", price: "$ 16" },
-  { img: "Images/serum7.jpg", product: "CENTELLA Serum", price: "$ 18" },
-  { img: "Images/cream8.jpg", product: "L'Oréal Anti-Aging Cream", price: "$ 35" },
-  { img: "Images/cream3.jpg", product: "GARNIER Vitamin C Cream", price: "$ 17" },
-  { img: "Images/serum5.jpg", product: "Medicube Peptide Serum", price: "$ 20" }
+    { img: "Images/serum2.jpg", product: "Iunik Tea Tree Serum", price: "$ 25" },
+    { img: "Images/cleanser8.jpg", product: "NIVEA Wash Gel", price: "$ 14" },
+    { img: "Images/cream2.jpg", product: "Medicube Collagene Cream", price: "$ 34" },
+    { img: "Images/cleanser7.jpg", product: "MoonLook Daily Feminine", price: "$ 16" },
+    { img: "Images/serum7.jpg", product: "CENTELLA Serum", price: "$ 18" },
+    { img: "Images/cream8.jpg", product: "L'Oréal Anti-Aging Cream", price: "$ 35" },
+    { img: "Images/cream3.jpg", product: "GARNIER Vitamin C Cream", price: "$ 17" },
+    { img: "Images/serum5.jpg", product: "Medicube Peptide Serum", price: "$ 20" }
 
 ];
 
 const list3 = [
 
-  { img: "Images/serum1.jpg", product: "GARNIER Vitamin C Serum", price: "$ 12" },
-  { img: "Images/serum2.jpg", product: "Iunik Tea Tree Serum", price: "$ 25" },
-  { img: "Images/serum3.jpg", product: "JUMISO Niacinamide Serum", price: "$ 32" },
-  { img: "Images/serum4.jpg", product: "ELEMIS Pro-Collagen Serum", price: "$ 35" },
-  { img: "Images/serum5.jpg", product: "Medicube Peptide Serum", price: "$ 20" },
-  { img: "Images/serum6.jpg", product: "Ordinary Niacinamide Serum", price: "$ 28" },
-  { img: "Images/serum7.jpg", product: "CENTELLA Serum", price: "$ 18" },
-  { img: "Images/serum8.jpg", product: "LA ROCHE-POSAY B5 Serum", price: "$ 36" }
+    { img: "Images/serum1.jpg", product: "GARNIER Vitamin C Serum", price: "$ 12" },
+    { img: "Images/serum2.jpg", product: "Iunik Tea Tree Serum", price: "$ 25" },
+    { img: "Images/serum3.jpg", product: "JUMISO Niacinamide Serum", price: "$ 32" },
+    { img: "Images/serum4.jpg", product: "ELEMIS Pro-Collagen Serum", price: "$ 35" },
+    { img: "Images/serum5.jpg", product: "Medicube Peptide Serum", price: "$ 20" },
+    { img: "Images/serum6.jpg", product: "Ordinary Niacinamide Serum", price: "$ 28" },
+    { img: "Images/serum7.jpg", product: "CENTELLA Serum", price: "$ 18" },
+    { img: "Images/serum8.jpg", product: "LA ROCHE-POSAY B5 Serum", price: "$ 36" }
 
 ];
 
 const list4 = [
 
-  { img: "Images/cream1.jpg", product: "CeraVe Moisturzing Cream", price: "$ 23" },
-  { img: "Images/cream2.jpg", product: "Medicube Collagene Cream", price: "$ 34" },
-  { img: "Images/cream3.jpg", product: "GARNIER Vitamin C Cream", price: "$ 17" },
-  { img: "Images/cream4.jpg", product: "Cetaphil Moisturizer Cream", price: "$ 24" },
-  { img: "Images/cream5.jpg", product: "Neutrogena Water Gel Cream", price: "$ 20" },
-  { img: "Images/cream6.jpg", product: "NIVEA Soft Cream", price: "$ 15" },
-  { img: "Images/cream7.jpg", product: "NIVEA Cream", price: "$ 26" },
-  { img: "Images/cream8.jpg", product: "L'Oréal Anti-Aging Cream", price: "$ 35" }
+    { img: "Images/cream1.jpg", product: "CeraVe Moisturzing Cream", price: "$ 23" },
+    { img: "Images/cream2.jpg", product: "Medicube Collagene Cream", price: "$ 34" },
+    { img: "Images/cream3.jpg", product: "GARNIER Vitamin C Cream", price: "$ 17" },
+    { img: "Images/cream4.jpg", product: "Cetaphil Moisturizer Cream", price: "$ 24" },
+    { img: "Images/cream5.jpg", product: "Neutrogena Water Gel Cream", price: "$ 20" },
+    { img: "Images/cream6.jpg", product: "NIVEA Soft Cream", price: "$ 15" },
+    { img: "Images/cream7.jpg", product: "NIVEA Cream", price: "$ 26" },
+    { img: "Images/cream8.jpg", product: "L'Oréal Anti-Aging Cream", price: "$ 35" }
 
 ];
 
 const list5 = [
 
-  { img: "Images/cleanser1.jpg", product: "Cetaphil Skin Cleanser", price: "$ 15" },
-  { img: "Images/cleanser2.jpg", product: "CeraVe Foaming Cleanser", price: "$ 13" },
-  { img: "Images/cleanser3.jpg", product: "GARNIER Micellar Vitamin C", price: "$ 19" },
-  { img: "Images/cleanser4.jpg", product: "SAKURA Cleanser", price: "$ 18" },
-  { img: "Images/cleanser5.jpg", product: "LA ROCHE-POSAY Cleanser", price: "$ 26" },
-  { img: "Images/cleanser6.jpg", product: "Neutrogena Foaming Cleanser", price: "$ 22" },
-  { img: "Images/cleanser7.jpg", product: "MoonLook Daily Feminine", price: "$ 16" },
-  { img: "Images/cleanser8.jpg", product: "NIVEA Wash Gel", price: "$ 14" }
+    { img: "Images/cleanser1.jpg", product: "Cetaphil Skin Cleanser", price: "$ 15" },
+    { img: "Images/cleanser2.jpg", product: "CeraVe Foaming Cleanser", price: "$ 13" },
+    { img: "Images/cleanser3.jpg", product: "GARNIER Micellar Vitamin C", price: "$ 19" },
+    { img: "Images/cleanser4.jpg", product: "SAKURA Cleanser", price: "$ 18" },
+    { img: "Images/cleanser5.jpg", product: "LA ROCHE-POSAY Cleanser", price: "$ 26" },
+    { img: "Images/cleanser6.jpg", product: "Neutrogena Foaming Cleanser", price: "$ 22" },
+    { img: "Images/cleanser7.jpg", product: "MoonLook Daily Feminine", price: "$ 16" },
+    { img: "Images/cleanser8.jpg", product: "NIVEA Wash Gel", price: "$ 14" }
 
 ];
 
 const lists = [
 
-  { data: list1, element: BestSeller },
-  { data: list2, element: NewArrival },
-  { data: list3, element: Serum },
-  { data: list4, element: Cream },
-  { data: list5, element: Cleanser }
+    { data: list1, element: BestSeller },
+    { data: list2, element: NewArrival },
+    { data: list3, element: Serum },
+    { data: list4, element: Cream },
+    { data: list5, element: Cleanser }
 
 ];
 
 
 collections.forEach(collection => {
 
-Collection.querySelector("ul").innerHTML += `
+    Collection.querySelector("ul").innerHTML += `
 
  <li>
 
@@ -432,7 +435,7 @@ lists.forEach(list => {
 
     `;
 
-  });
+    });
 
 });
 
@@ -440,63 +443,63 @@ lists.forEach(list => {
 const Icons = document.querySelectorAll(".products .icon");
 const buttons = document.querySelectorAll(".products ul button");
 
-document.querySelectorAll(".products ul.active li").forEach((Product,index) => {
- Product.style.animation=`Show 0.4s forwards ${index*0.2}s`;
+document.querySelectorAll(".products ul.active li").forEach((Product, index) => {
+    Product.style.animation = `Show 0.4s forwards ${index * 0.2}s`;
 });
 
-Buttons.forEach((Button,index) => {
+Buttons.forEach((Button, index) => {
 
-Button.addEventListener("click",() => {
+    Button.addEventListener("click", () => {
 
- document.querySelector(".products .wrapper button.active").classList.remove("active");
- Button.classList.add("active");
+        document.querySelector(".products .wrapper button.active").classList.remove("active");
+        Button.classList.add("active");
 
- document.querySelector(".products ul.active").classList.remove("active");
- Sections[index].classList.add("active");
+        document.querySelector(".products ul.active").classList.remove("active");
+        Sections[index].classList.add("active");
 
- document.querySelectorAll(".products ul.active li").forEach((Product,index) => {
-  Product.style.animation=`Show 0.4s forwards ${index*0.2}s`;
- });
+        document.querySelectorAll(".products ul.active li").forEach((Product, index) => {
+            Product.style.animation = `Show 0.4s forwards ${index * 0.2}s`;
+        });
 
-});
+    });
 
 });
 
 Icons.forEach(Icon => {
 
-Icon.addEventListener("click",() => {
+    Icon.addEventListener("click", () => {
 
- document.querySelector("audio").play();
+        document.querySelector("audio").play();
 
- if(Icon.classList.contains("active")){
+        if (Icon.classList.contains("active")) {
 
-  Icon.classList.remove("active");
+            Icon.classList.remove("active");
 
- }else{
+        } else {
 
- Icon.classList.add("active");
+            Icon.classList.add("active");
 
- }
+        }
 
-});
+    });
 
 });
 
 buttons.forEach(button => {
 
-button.addEventListener("click",() => {
+    button.addEventListener("click", () => {
 
- if(button.classList.contains("active")){
+        if (button.classList.contains("active")) {
 
-  button.classList.remove("active");
+            button.classList.remove("active");
 
- }else{
+        } else {
 
-  button.classList.add("active");
+            button.classList.add("active");
 
- }
+        }
 
-});
+    });
 
 });
 
@@ -504,42 +507,42 @@ button.addEventListener("click",() => {
 // Carousel
 let MaxScrollLeft = Collection.querySelector(".wrapper").scrollWidth - Collection.querySelector(".wrapper").clientWidth;
 
-window.addEventListener("resize",() => {MaxScrollLeft = Collection.querySelector(".wrapper").scrollWidth - Collection.querySelector(".wrapper").clientWidth;});
+window.addEventListener("resize", () => { MaxScrollLeft = Collection.querySelector(".wrapper").scrollWidth - Collection.querySelector(".wrapper").clientWidth; });
 
-Collection.querySelector(".wrapper").addEventListener("scroll",() => {
+Collection.querySelector(".wrapper").addEventListener("scroll", () => {
 
 
-if(Collection.querySelector(".wrapper").scrollLeft <= 10){
-  
-  Collection.querySelector(".left").classList.remove("active");
+    if (Collection.querySelector(".wrapper").scrollLeft <= 10) {
 
-}else{
-  
-  Collection.querySelector(".left").classList.add("active");
+        Collection.querySelector(".left").classList.remove("active");
 
-}
+    } else {
 
-if(Collection.querySelector(".wrapper").scrollLeft >= MaxScrollLeft - 10){
-  
-  Collection.querySelector(".right").classList.remove("active");
+        Collection.querySelector(".left").classList.add("active");
 
-}else{
-  
-  Collection.querySelector(".right").classList.add("active");
+    }
 
-}
+    if (Collection.querySelector(".wrapper").scrollLeft >= MaxScrollLeft - 10) {
 
-});
+        Collection.querySelector(".right").classList.remove("active");
 
-Collection.querySelector(".left").addEventListener("click",() => {
+    } else {
 
-Collection.querySelector(".wrapper").scrollLeft -= 300;
+        Collection.querySelector(".right").classList.add("active");
+
+    }
 
 });
 
+Collection.querySelector(".left").addEventListener("click", () => {
 
-Collection.querySelector(".right").addEventListener("click",() => {
+    Collection.querySelector(".wrapper").scrollLeft -= 300;
 
-Collection.querySelector(".wrapper").scrollLeft += 300;
+});
+
+
+Collection.querySelector(".right").addEventListener("click", () => {
+
+    Collection.querySelector(".wrapper").scrollLeft += 300;
 
 });
